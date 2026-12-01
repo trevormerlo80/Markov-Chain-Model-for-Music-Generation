@@ -42,34 +42,34 @@ beats <- 64
 set.seed(1)
 crim_predict <- markovchainSequence(n = beats, markovchain = crim_markov_chain, t0 = "A3")
 
-for (i in 1:beats) {
-  playNote((crim_predict[i]), 
-           duration = 0.25, 
-           attack.time = 10,
-           inner.release.time = 10)
-  
-  Sys.sleep(0.05)
-}
+#for (i in 1:beats) {
+#  playNote((crim_predict[i]), 
+#           duration = 0.25, 
+#           attack.time = 10,
+#           inner.release.time = 10)
+#  
+#  Sys.sleep(0.05)
+#}
 
-for (i in 1:beats) {
-  playChord(buildChord(crim_predict[i], "major"), duration = 0.25)
-  Sys.sleep(0.125)
-}
+#for (i in 1:beats) {
+#  playChord(buildChord(crim_predict[i], "major"), duration = 0.25)
+#  Sys.sleep(0.125)
+#}
 
 
-for (i in 1:beats) {
-  playNote(
-    crim_predict[i],
-    duration = 1,
-    BPM = 120,
-    oscillator = "sine",
-    sample.rate = 44100,
-    attack.time = 55,
-    inner.release.time = 50,
-    A4 = 440
-  )
-  #Sys.sleep(0.05)
-}
+#for (i in 1:beats) {
+#  playNote(
+#    crim_predict[i],
+#    duration = 1,
+#    BPM = 120,
+#    oscillator = "sine",
+#    sample.rate = 44100,
+#    attack.time = 55,
+#    inner.release.time = 50,
+#    A4 = 440
+#  )
+#  #Sys.sleep(0.05)
+#}
 
 
 ##########################
