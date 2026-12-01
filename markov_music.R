@@ -159,3 +159,97 @@ for (i in 1:beats) {
 }
 
 
+
+
+#############
+
+#install.packages("tuneR")
+library(tuneR)
+
+# Convert note names to frequencies
+note_to_freq <- function(note) {
+  notes <- c(
+    "C" = 0, "C#" = 1, "D" = 2, "D#" = 3,
+    "E" = 4, "F" = 5, "F#" = 6, "G" = 7,
+    "G#" = 8, "A" = 9, "A#" = 10, "B" = 11
+  )
+  
+  pitch <- sub("[0-9]", "", note)
+  octave <- as.numeric(sub(".*([0-9])$", "\\1", note))
+  
+  midi_num <- 12 * (octave + 1) + notes[pitch]
+  
+  440 * 2^((midi_num - 69) / 12)
+}
+
+# Audio settings
+sample_rate <- 44100
+note_duration <- 0.25
+volume <- 0.5
+
+# Generate audio for each predicted note
+audio <- unlist(lapply(wowu_predict_best_seed, function(note) {
+  
+  freq <- note_to_freq(note)
+  
+  t <- seq(
+    0, note_duration,
+    length.out = sample_rate * note_duration
+  )
+  
+  # Sine wave with fade-in and fade-out
+  envelope <- pmin(1, t / 0.015) *
+    pmin(1, (note_duration - t) / 0.03)
+  
+  volume * envelope * sin(2 * pi * freq * t)
+}))
+
+# Convert to 16-bit audio
+audio <- as.integer(audio * 32767)
+
+# Create WAV file
+wav <- Wave(
+  left = audio,
+  samp.rate = sample_rate,
+  bit = 16
+)
+
+writeWave(wav, "wowu_generated.wav")
+
+
+
+
+
+
+################################
+note_duration <- 0.1
+
+
+audio <- unlist(lapply(random_predict, function(note) {
+  
+  freq <- note_to_freq(note)
+  
+  t <- seq(
+    0, note_duration,
+    length.out = sample_rate * note_duration
+  )
+  
+  # Sine wave with fade-in and fade-out
+  envelope <- pmin(1, t / 0.015) *
+    pmin(1, (note_duration - t) / 0.03)
+  
+  volume * envelope * sin(2 * pi * freq * t)
+}))
+
+# Convert to 16-bit audio
+audio <- as.integer(audio * 32767)
+
+# Create WAV file
+wav <- Wave(
+  left = audio,
+  samp.rate = sample_rate,
+  bit = 16
+)
+
+writeWave(wav, "random_generated.wav")
+

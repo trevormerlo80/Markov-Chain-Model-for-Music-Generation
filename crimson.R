@@ -97,7 +97,7 @@ note_to_freq <- function(note) {
 
 # Audio settings
 sample_rate <- 44100
-note_duration <- 0.25
+note_duration <- 0.1
 volume <- 0.5
 
 # Generate audio for each predicted note
