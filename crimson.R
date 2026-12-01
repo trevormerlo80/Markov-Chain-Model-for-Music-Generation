@@ -132,6 +132,35 @@ writeWave(wav, "crim_generated.wav")
 
 
 
+# orignal generation
+audio <- unlist(lapply(rep(crim_chords, 8), function(note) {
+  
+  freq <- note_to_freq(note)
+  
+  t <- seq(
+    0, note_duration,
+    length.out = sample_rate * note_duration
+  )
+  
+  # Sine wave with fade-in and fade-out
+  envelope <- pmin(1, t / 0.015) *
+    pmin(1, (note_duration - t) / 0.03)
+  
+  volume * envelope * sin(2 * pi * freq * t)
+}))
+
+# Convert to 16-bit audio
+audio <- as.integer(audio * 32767)
+
+# Create WAV file
+wav <- Wave(
+  left = audio,
+  samp.rate = sample_rate,
+  bit = 16
+)
+
+writeWave(wav, "crim_original_generated.wav")
+
 
 
 
