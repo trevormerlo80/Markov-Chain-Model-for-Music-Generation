@@ -159,6 +159,8 @@ cat("\n\n")
 
 ############################################################################################################
 
+# NOTE: AI was consulted in the use of the tuneR package to convert our predicted chord pattern into a .wav file
+
 #install.packages("tuneR")
 library(tuneR)
 
