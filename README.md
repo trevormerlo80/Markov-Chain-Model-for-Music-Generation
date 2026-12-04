@@ -16,3 +16,5 @@ chord in the c major scale, and also ran a Markov Chain Model on a more complica
 King Crimson. Both examples helped us further discover the functionality of Markov Chain Models.
 
 *See 'markov_presentation.odp' for our presentation and sources.
+
+Run the script `markov_music.R` to produce the "With or Without You" wav file and the random C-scale file.  For "Frame by Frame", run `crimson.R`. 
